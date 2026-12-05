@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://nilceia.vercel.app';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.dialogos.art.br';
 
 export const metadata: Metadata = {
   title: 'Sobre Nilceia Eulampio — Escritora e Poetisa Brasileira',

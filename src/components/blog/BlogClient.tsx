@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import PostCard from '@/components/blog/PostCard';
 import CategoryFilter from '@/components/blog/CategoryFilter';
 import type { Post, PostCategory } from '@/types';
@@ -12,6 +12,13 @@ interface BlogClientProps {
 export default function BlogClient({ initialPosts = [] }: BlogClientProps) {
   const [selected, setSelected] = useState<PostCategory | 'Todos'>('Todos');
   const [search, setSearch] = useState('');
+
+  // Aplica o filtro vindo dos links de categoria da home (/blog?cat=...)
+  useEffect(() => {
+    const cat = new URLSearchParams(window.location.search).get('cat');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sincroniza uma vez com a URL sem perder o HTML estático (SEO)
+    if (cat) setSelected(cat as PostCategory);
+  }, []);
 
   const filtered = useMemo(() => {
     // Filtro defensivo: garante que posts com dados incompletos não causem hydration mismatch

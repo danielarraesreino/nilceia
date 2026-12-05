@@ -4,46 +4,14 @@ import Link from 'next/link';
 import PostCard from '@/components/blog/PostCard';
 import type { Post } from '@/types';
 
-// Static sample data for MVP (replace with Sanity query when configured)
-const samplePosts: Post[] = [
-  {
-    _id: '1',
-    title: 'O silêncio que antecede a cura: uma meditação sobre o luto',
-    slug: { current: 'silencio-que-antecede-a-cura' },
-    excerpt: 'Existe um silêncio que machuca. Aquele que vem depois de uma perda e preenche cada canto da casa com a ausência de alguém. Mas existe outro silêncio — o que prepara o terreno para o novo.',
-    body: [],
-    category: 'Cura Emocional',
-    publishedAt: '2026-04-28T00:00:00Z',
-    readingTime: 5,
-  },
-  {
-    _id: '2',
-    title: 'A menina que carregava o céu na mochila',
-    slug: { current: 'menina-que-carregava-o-ceu' },
-    excerpt: 'Era uma vez uma menina que não cabia nos sonhos dos outros. Seus pés eram grandes demais para os sapatos que lhe davam, e seus olhos enxergavam longe demais para as janelas que abriam para ela.',
-    body: [],
-    category: 'Contos',
-    publishedAt: '2026-04-14T00:00:00Z',
-    readingTime: 8,
-  },
-  {
-    _id: '3',
-    title: 'Orar com o corpo: práticas espirituais para tempos difíceis',
-    slug: { current: 'orar-com-o-corpo' },
-    excerpt: 'Quando as palavras secam na garganta e a mente não encontra mais frases para dirigir ao sagrado, o corpo ainda sabe orar. Aprenda a rezar com os pés na terra.',
-    body: [],
-    category: 'Espiritualidade',
-    publishedAt: '2026-04-01T00:00:00Z',
-    readingTime: 6,
-    audioUrl: 'https://example.com/audio.mp3',
-  },
-];
 
 interface FeaturedPostsProps {
   posts?: Post[];
 }
 
-export default function FeaturedPosts({ posts = samplePosts }: FeaturedPostsProps) {
+export default function FeaturedPosts({ posts = [] }: FeaturedPostsProps) {
+  if (posts.length === 0) return null;
+
   return (
     <section
       aria-labelledby="featured-posts-heading"

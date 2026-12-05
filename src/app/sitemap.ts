@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllPostSlugs } from '@/lib/sanity';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://nilceia.vercel.app';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.dialogos.art.br';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

@@ -116,7 +116,7 @@ export async function POST(req: Request) {
                         <table width="100%" cellpadding="0" cellspacing="0">
                           <tr>
                             <td align="center">
-                              <a href="https://nilceia.vercel.app/blog"
+                              <a href="https://www.dialogos.art.br/blog"
                                 style="display:inline-block;padding:14px 32px;background:#B8860B;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:15px;font-family:sans-serif;letter-spacing:0.02em;">
                                 Ler as reflexões →
                               </a>
@@ -150,7 +150,7 @@ export async function POST(req: Request) {
                     <tr>
                       <td style="background:#F5EFE6;padding:20px 40px;text-align:center;">
                         <p style="color:#9C8475;font-size:12px;margin:0;font-family:sans-serif;line-height:1.6;">
-                          Você está recebendo este e-mail porque se inscreveu em nilceia.vercel.app.<br/>
+                          Você está recebendo este e-mail porque se inscreveu em dialogos.art.br.<br/>
                           Para cancelar a inscrição, responda este e-mail com o assunto "Cancelar".
                         </p>
                       </td>
