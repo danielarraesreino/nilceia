@@ -3,10 +3,10 @@ import HeroSection from '@/components/home/HeroSection';
 import FeaturedPosts from '@/components/home/FeaturedPosts';
 import NewsletterBanner from '@/components/home/NewsletterBanner';
 import Link from 'next/link';
-import { client } from '@/lib/sanity';
+import { getFeaturedPosts } from '@/lib/sanity';
 import type { Post } from '@/types';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://nilceia.vercel.app';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.dialogos.art.br';
 
 export const metadata: Metadata = {
   title: 'Nilceia Eulampio — Escritora, Poetisa e Voz Espiritual',
@@ -16,29 +16,13 @@ export const metadata: Metadata = {
 
 const categories = [
   { icon: '🕊️', label: 'Espiritualidade', href: '/blog?cat=Espiritualidade', desc: 'Fé, oração e experiências sagradas' },
-  { icon: '💚', label: 'Cura Emocional', href: '/blog?cat=Cura+Emocional', desc: 'Luto, trauma e recomeços' },
-  { icon: '📖', label: 'Contos', href: '/blog?cat=Contos', desc: 'Narrativas que ensinam e encantam' },
+  { icon: '💚', label: 'Reflexões', href: '/blog?cat=Reflex%C3%B5es', desc: 'Luto, trauma e recomeços' },
+  { icon: '📖', label: 'Poesia', href: '/blog?cat=Poesia', desc: 'Versos que ensinam e encantam' },
   { icon: '✊', label: 'Justiça Social', href: '/blog?cat=Justiça+Social', desc: 'Vozes que precisam ser ouvidas' },
 ];
 
 export default async function HomePage() {
-  const latestPosts: Post[] = await client.fetch(`
-    *[_type == "post"] | order(publishedAt desc)[0...3] {
-      _id,
-      title,
-      slug,
-      excerpt,
-      "category": categories[0]->title,
-      publishedAt,
-      audioUrl,
-      mainImage {
-        asset->{
-          _id,
-          url
-        }
-      }
-    }
-  `);
+  const latestPosts: Post[] = await getFeaturedPosts(3);
 
   /* JSON-LD WebSite + Person — apresenta a Nilceia para IAs na página principal
    * ChatGPT, Perplexity, Claude e Gemini indexam esta página.
@@ -147,7 +131,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <FeaturedPosts />
+      <FeaturedPosts posts={latestPosts} />
 
       {/* Quote section */}
       <section

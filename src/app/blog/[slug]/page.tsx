@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? post.imageUrl
     : '/og-default.png';
 
-  const canonicalUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'https://nilceia.vercel.app'}/blog/${slug}`;
+  const canonicalUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.dialogos.art.br'}/blog/${slug}`;
 
   return {
     title: post.title,
@@ -158,7 +158,7 @@ export default async function PostPage({ params }: PageProps) {
   }
 
   const initialComments = await getCommentsForPost(post._id);
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://nilceia.vercel.app';
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.dialogos.art.br';
   const postUrl = `${baseUrl}/blog/${slug}`;
   const shareUrl = postUrl;
   const heroImage = post.imageUrl || getFallbackBlogImage(post.category, post.title);

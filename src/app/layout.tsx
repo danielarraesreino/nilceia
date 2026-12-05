@@ -7,8 +7,8 @@ import AuthProvider from '@/components/providers/AuthProvider';
 import { Analytics } from '@vercel/analytics/react';
 
 const getCleanBaseUrl = () => {
-  const rawUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://nilceia.vercel.app';
-  const cleanUrl = rawUrl.split('\n').find(line => line.trim().startsWith('http')) || 'https://nilceia.vercel.app';
+  const rawUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.dialogos.art.br';
+  const cleanUrl = rawUrl.split('\n').find(line => line.trim().startsWith('http')) || 'https://www.dialogos.art.br';
   return cleanUrl.trim();
 };
 

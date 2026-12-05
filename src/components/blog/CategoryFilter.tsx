@@ -4,12 +4,9 @@ import type { PostCategory } from '@/types';
 
 const categories: PostCategory[] = [
   'Espiritualidade',
-  'Cura Emocional',
-  'Contos',
   'Justiça Social',
   'Poesia',
   'Reflexões',
-  'Assédio Moral',
   'Mulheres - Lutas Sociais',
 ];
 

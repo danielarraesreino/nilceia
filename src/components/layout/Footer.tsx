@@ -2,14 +2,11 @@ import Link from 'next/link';
 import FooterNewsletterForm from './FooterNewsletterForm';
 
 const socialLinks = [
-  { label: 'Instagram', href: 'https://instagram.com', icon: '📷' },
-  { label: 'WhatsApp', href: 'https://wa.me/5500000000000', icon: '💬' },
-  { label: 'YouTube', href: 'https://youtube.com', icon: '🎥' },
+  { label: 'Instagram', href: 'https://instagram.com/nilceia.eulampio', icon: '📷' },
+  { label: 'Facebook', href: 'https://facebook.com/nilceia.eulampio', icon: '📘' },
 ];
 
 const footerLinks = [
-  { label: 'Política de Privacidade', href: '/privacidade' },
-  { label: 'Termos de Uso', href: '/termos' },
   { label: 'Parcerias', href: '/contato' },
 ];
 
