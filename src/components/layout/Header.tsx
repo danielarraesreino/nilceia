@@ -10,7 +10,7 @@ const navLinks = [
   { href: '/loja',      label: 'Livros & Infoprodutos' },
   { href: '/agenda',    label: 'Agendar Sessão' },
   { href: '/sobre',     label: 'Sobre' },
-  { href: '/intencoes', label: 'Ore Comigo' },
+  { href: '/intencoes', label: 'Reflita Comigo' },
   { href: '/contato',   label: 'Contato' },
 ];
 

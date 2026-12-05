@@ -57,7 +57,7 @@ export default function IntencoesPage() {
         <div style={{ maxWidth: '640px', margin: '0 auto' }}>
           <span style={{ fontSize: '3rem', display: 'block', marginBottom: '1rem' }} aria-hidden="true">🙏</span>
           <h1 className="font-heading" style={{ fontSize: 'clamp(1.875rem, 4vw, 2.75rem)', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '1rem' }}>
-            Ore Comigo
+            Reflita Comigo
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.0625rem', lineHeight: 1.75 }}>
             Deixe aqui sua intenção de oração. Eu levo cada pedido comigo em silêncio e em oração. Você não está sozinho.
