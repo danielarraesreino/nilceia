@@ -95,7 +95,7 @@ export default function Footer() {
                 { href: '/blog', label: 'Blog & Reflexões' },
                 { href: '/loja', label: 'Livros & Infoprodutos' },
                 { href: '/sobre', label: 'Sobre a Nilceia' },
-                { href: '/intencoes', label: 'Ore Comigo' },
+                { href: '/intencoes', label: 'Reflita Comigo' },
                 { href: '/apoie', label: 'Apoie este trabalho' },
               ].map((l) => (
                 <li key={l.href}>
