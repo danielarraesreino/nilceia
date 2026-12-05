@@ -227,7 +227,7 @@ export default function HeroSection() {
             }}
           >
             <div style={{ fontSize: '1.25rem', marginBottom: '0.25rem' }}>🙏</div>
-            <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-body)' }}>Ore comigo</div>
+            <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-body)' }}>Reflita comigo</div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Envie sua intenção</div>
           </motion.div>
         </motion.div>

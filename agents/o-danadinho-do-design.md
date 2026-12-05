@@ -46,7 +46,7 @@ HERO MOBILE: altura mínima 100svh (usar svh, não vh — resolve barra de nav d
 
 - **Bottom navigation** para as ações principais (não top nav que some sob o teclado)
 - **Swipe gestures** para carrosséis de citações e posts
-- **Sticky CTA** no rodapé mobile para "Ore Comigo" e "Agendar Sessão"
+- **Sticky CTA** no rodapé mobile para "Reflita Comigo" e "Agendar Sessão"
 - **Pull-to-refresh** animado com ícone de folha ou pluma
 
 ---
@@ -316,7 +316,7 @@ Considerar adicionar barra de navegação inferior no mobile com os 3 destinos p
 - 🏠 Início
 - 📖 Blog  
 - 🗓️ Agendar
-- 🙏 Ore Comigo
+- 🙏 Reflita Comigo
 
 ### 3. Seções com `useInView` para Animações no Scroll
 
