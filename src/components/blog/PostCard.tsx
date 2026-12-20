@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { Post, PostCategory } from '@/types';
 import { formatDateShort } from '@/lib/utils';
 import { getFallbackBlogImage } from '@/lib/blog-visuals';
+import { paginaDoAutor } from '@/lib/autores';
 
 interface PostCardProps {
   post: Pick<Post, '_id' | 'title' | 'slug' | 'excerpt' | 'category' | 'publishedAt' | 'imageUrl' | 'audioUrl' | 'readingTime' | 'author'>;
@@ -108,7 +109,14 @@ export default function PostCard({ post, featured = false }: PostCardProps) {
 
           {author?.name && (
             <span style={{ fontSize: '0.78rem', color: 'var(--accent-gold)', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
-              · por {author.name}
+              {' · por '}
+              {paginaDoAutor(author.name) ? (
+                <Link href={paginaDoAutor(author.name)!} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                  {author.name}
+                </Link>
+              ) : (
+                author.name
+              )}
             </span>
           )}
         </div>
