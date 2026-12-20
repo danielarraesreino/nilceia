@@ -8,6 +8,7 @@ import ReadingProgress from '@/components/blog/ReadingProgress';
 import CommentsSection from '@/components/blog/CommentsSection';
 import { getPostBySlug, getAllPostSlugs, urlFor, getCommentsForPost } from '@/lib/sanity';
 import { formatDate } from '@/lib/utils';
+import { paginaDoAutor } from '@/lib/autores';
 import { getFallbackBlogImage } from '@/lib/blog-visuals';
 import type { PortableTextBlock } from '@/types';
 
@@ -328,7 +329,15 @@ export default async function PostPage({ params }: PageProps) {
             )}
             <div>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-body)', marginBottom: '0.25rem' }}>Escrito por</p>
-              <p className="font-heading" style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '1rem' }}>{post.author.name}</p>
+              <p className="font-heading" style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '1rem' }}>
+                {paginaDoAutor(post.author.name) ? (
+                  <Link href={paginaDoAutor(post.author.name)!} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                    {post.author.name}
+                  </Link>
+                ) : (
+                  post.author.name
+                )}
+              </p>
               {post.author.bio && (
                 <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '0.25rem', lineHeight: 1.6 }}>{post.author.bio}</p>
               )}
