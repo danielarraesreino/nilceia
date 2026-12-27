@@ -110,13 +110,16 @@ jobs:
       - name: Build de produção
         run: npm run build
         env:
-          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+          # Este build é só verificação: o deploy de verdade é na Vercel, com as
+          # variáveis de produção. Quando um secret não existe no GitHub ele chega
+          # vazio e o build quebra (NEXTAUTH_URL vazio => "TypeError: Invalid URL"),
+          # então cada um cai num valor de teste. Segredo real, se cadastrado, vence.
+          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID || 'qf5spdw9' }}
           NEXT_PUBLIC_SANITY_DATASET: production
           NEXT_PUBLIC_BASE_URL: https://nilceia.vercel.app
-          # Segredos reais vêm do GitHub Secrets — nunca hardcoded!
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           SANITY_WRITE_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}
-          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
-          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL }}
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET || 'ci-build-secret' }}
+          NEXTAUTH_URL: ${{ secrets.NEXTAUTH_URL || 'http://localhost:3000' }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
